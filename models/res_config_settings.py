@@ -47,7 +47,7 @@ class ResCompany(models.Model):
         default="Direction régionale de l'éducation de Plateaux Ouest (DRE-PO)")
     silina_ministry_inspection = fields.Char(
         string='En-tête officiel - inspection',
-        default="Inspection de l'enseignement secondaire général (ISEG) Kpalimé")
+        default="Inspection de l'enseignement secondaire général (IESG) Kpalimé")
     silina_ministry_school = fields.Char(
         string='En-tête officiel - établissement',
         default='Complexe scolaire Bons Citoyens')
