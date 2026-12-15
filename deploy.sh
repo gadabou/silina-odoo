@@ -298,10 +298,17 @@ else
         | grep -Ei 'ERROR|WARNING|CRITICAL|loading|Modules loaded' | tail -40
     RC=${PIPESTATUS[0]}
     set -e
-    if (( RC != 0 )) || grep -qE '(CRITICAL|ERROR) ' "$LOG"; then
+    # Échec = code de sortie non nul, erreur CRITICAL ou exception non gérée.
+    # Les lignes ERROR isolées (ex. avertissement de recherche sur un champ non stocké)
+    # n'interrompent pas le déploiement : elles sont signalées pour relecture.
+    if (( RC != 0 )) || grep -qE 'CRITICAL |Traceback \(most recent call last\)' "$LOG"; then
         printf '\n%s--- extrait des erreurs ---%s\n' "$C_ERR" "$C_OFF" >&2
-        grep -E '(CRITICAL|ERROR) ' -A4 "$LOG" | tail -40 >&2
+        grep -E '(CRITICAL|ERROR) |Traceback' -A4 "$LOG" | tail -40 >&2
         die "Échec de l'opération (code $RC). Journal : $LOG"
+    fi
+    if grep -qE ' ERROR ' "$LOG"; then
+        warn "Erreurs non bloquantes dans le journal (mise à jour terminée, code 0) :"
+        grep -E ' ERROR ' "$LOG" | tail -5 >&2
     fi
 fi
 
