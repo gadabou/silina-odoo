@@ -4,13 +4,13 @@
          noupdate="0" : les matières déjà présentes (mêmes identifiants) sont mises à jour. -->
     <data noupdate="0">
 
-        <!-- Bulletin collège : groupe A (matières littéraires) / B (matières scientifiques) -->
+        <!-- Bulletin collège : groupe A (matières littéraires), B (matières scientifiques), C (autres : EPS) -->
         <record id="subject_english" model="silina.subject">
             <field name="name">Langue anglaise</field>
             <field name="code">ANG</field>
             <field name="subject_type">theory</field>
             <field name="coefficient">1.0</field>
-            <field name="sequence">1</field>
+            <field name="sequence">3</field>
             <field name="report_group">A</field>
             <field name="degree_ids" eval="[(6, 0, [ref('level_6eme'),ref('level_5eme'),ref('level_4eme'),ref('level_3eme')])]"/>
         </record>
@@ -30,7 +30,7 @@
             <field name="code">HISTGEO</field>
             <field name="subject_type">theory</field>
             <field name="coefficient">1.0</field>
-            <field name="sequence">3</field>
+            <field name="sequence">4</field>
             <field name="report_group">A</field>
             <field name="degree_ids" eval="[(6, 0, [ref('level_6eme'),ref('level_5eme'),ref('level_4eme'),ref('level_3eme')])]"/>
         </record>
@@ -40,7 +40,7 @@
             <field name="code">ECM</field>
             <field name="subject_type">theory</field>
             <field name="coefficient">1.0</field>
-            <field name="sequence">4</field>
+            <field name="sequence">1</field>
             <field name="report_group">A</field>
             <field name="degree_ids" eval="[(6, 0, [ref('level_6eme'),ref('level_5eme'),ref('level_4eme'),ref('level_3eme')])]"/>
         </record>
@@ -50,8 +50,8 @@
             <field name="code">EPS</field>
             <field name="subject_type">practical</field>
             <field name="coefficient">1.0</field>
-            <field name="sequence">5</field>
-            <field name="report_group">B</field>
+            <field name="sequence">9</field>
+            <field name="report_group">C</field>
             <field name="livret_name">EPS</field>
             <field name="degree_ids" eval="[(6, 0, [ref('level_6eme'),ref('level_5eme'),ref('level_4eme'),ref('level_3eme'),ref('level_cp1'),ref('level_cp2'),ref('level_ce1'),ref('level_ce2'),ref('level_cm1'),ref('level_cm2')])]"/>
         </record>
@@ -61,7 +61,7 @@
             <field name="code">MATH</field>
             <field name="subject_type">theory</field>
             <field name="coefficient">1.0</field>
-            <field name="sequence">6</field>
+            <field name="sequence">5</field>
             <field name="report_group">B</field>
             <field name="degree_ids" eval="[(6, 0, [ref('level_6eme'),ref('level_5eme'),ref('level_4eme'),ref('level_3eme'),ref('level_cp1'),ref('level_cp2'),ref('level_ce1'),ref('level_ce2'),ref('level_cm1'),ref('level_cm2')])]"/>
         </record>
