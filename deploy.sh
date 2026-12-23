@@ -284,7 +284,10 @@ EXEC_ENV=(
     -e "PGPASSWORD=${ODOO_DB_PASSWORD:-$(cenv PASSWORD odoo)}"
 )
 
-ODOO_ARGS=(odoo -c "$ODOO_CONF" -d "$DB_NAME" --stop-after-init --no-http --log-level=info)
+# --logfile=/dev/stdout : si odoo.conf définit un fichier de log, la sortie serait sinon
+# invisible ici (journal vide, erreurs non détectées).
+ODOO_ARGS=(odoo -c "$ODOO_CONF" -d "$DB_NAME" --stop-after-init --no-http --log-level=info
+           --logfile=/dev/stdout)
 [[ "$ACTION" == "install" ]] && ODOO_ARGS+=(-i "$MODULE_NAME") || ODOO_ARGS+=(-u "$MODULE_NAME")
 (( DB_EXISTS )) || { (( WITH_DEMO )) || ODOO_ARGS+=(--without-demo=all); }
 
@@ -294,14 +297,25 @@ if (( DRY_RUN )); then
 else
     info "Journal complet : $LOG"
     set +e
-    dk exec "${EXEC_ENV[@]}" "$ODOO_CONTAINER" "${ODOO_ARGS[@]}" 2>&1 | tee "$LOG" \
-        | grep -Ei 'ERROR|WARNING|CRITICAL|loading|Modules loaded' | tail -40
-    RC=${PIPESTATUS[0]}
+    for attempt in 1 2; do
+        dk exec "${EXEC_ENV[@]}" "$ODOO_CONTAINER" "${ODOO_ARGS[@]}" 2>&1 | tee "$LOG" \
+            | grep -Ei 'ERROR|WARNING|CRITICAL|loading|Modules loaded' | tail -40
+        RC=${PIPESTATUS[0]}
+        # Le serveur Odoo en marche peut modifier les mêmes lignes pendant la mise à jour
+        # (« could not serialize access due to concurrent update ») : on réessaie une fois.
+        if (( RC != 0 )) && (( attempt == 1 )) && grep -qE 'SerializationFailure|concurrent update' "$LOG"; then
+            warn "Conflit d'accès concurrent pendant la mise à jour : nouvelle tentative."
+            sleep 3
+            continue
+        fi
+        break
+    done
     set -e
-    # Échec = code de sortie non nul, erreur CRITICAL ou exception non gérée.
-    # Les lignes ERROR isolées (ex. avertissement de recherche sur un champ non stocké)
-    # n'interrompent pas le déploiement : elles sont signalées pour relecture.
-    if (( RC != 0 )) || grep -qE 'CRITICAL |Traceback \(most recent call last\)' "$LOG"; then
+    # Échec = code de sortie non nul ou erreur CRITICAL (initialisation impossible).
+    # Les lignes ERROR et les Traceback déjà gérés par Odoo (ex. suppression d'un
+    # identifiant XML absent, recherche sur un champ non stocké) n'interrompent pas le
+    # déploiement : ils sont signalés pour relecture.
+    if (( RC != 0 )) || grep -qE ' CRITICAL ' "$LOG"; then
         printf '\n%s--- extrait des erreurs ---%s\n' "$C_ERR" "$C_OFF" >&2
         grep -E '(CRITICAL|ERROR) |Traceback' -A4 "$LOG" | tail -40 >&2
         die "Échec de l'opération (code $RC). Journal : $LOG"
