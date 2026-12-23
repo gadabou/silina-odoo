@@ -133,82 +133,6 @@
                 .bl.bl-s .bl-sign td { font-size: 5.7pt; }
                 .bl.bl-s .bl-sign td.bl-sn { padding-top: 16px; font-size: 6pt; }
                 .bl-wrap.bl-ws .bl-mark { font-size: 17pt; }
-
-                /* Cadre pleine page : contenu en haut, date et signatures collées en bas */
-                .bl-frame { width: 100%; height: 318mm; }
-                .bl-frame td { padding: 0; border: none; vertical-align: top; }
-                .bl-frame td.bl-fill { height: 100%; }
-                .bl-frame td.bl-bot { vertical-align: bottom; }
-                .bl-wrap.bl-ws .bl-frame { height: 222mm; }
-
-                /* Densité : moins il y a de lignes, plus on agrandit pour occuper la page.
-                   d1 : très peu de lignes, d2 : cas courant, d3 : beaucoup de lignes. */
-                .bl.bl-d1, .bl.bl-d2 { font-size: 10pt; }
-                .bl.bl-d1 .bl-min, .bl.bl-d1 .bl-min-sub, .bl.bl-d1 .bl-rep,
-                .bl.bl-d2 .bl-min, .bl.bl-d2 .bl-min-sub, .bl.bl-d2 .bl-rep { font-size: 8pt; }
-                .bl.bl-d1 .bl-school, .bl.bl-d2 .bl-school { font-size: 22pt; margin: 10px 0 6px 0; }
-                .bl.bl-d1 .bl-title, .bl.bl-d2 .bl-title { font-size: 14pt; margin-top: 10px; }
-                .bl.bl-d1 .bl-year, .bl.bl-d2 .bl-year { font-size: 10pt; }
-                .bl.bl-d1 .bl-name, .bl.bl-d2 .bl-name { font-size: 13pt; margin-top: 8px; }
-                .bl.bl-d1 .bl-ident, .bl.bl-d2 .bl-ident { font-size: 9pt; }
-                .bl.bl-d1 .bl-class, .bl.bl-d2 .bl-class { font-size: 11pt; margin-bottom: 14px; }
-                .bl.bl-d1 .bl-class small, .bl.bl-d2 .bl-class small { font-size: 9pt; }
-                .bl.bl-d1 .bl-tbl th, .bl.bl-d2 .bl-tbl th { font-size: 8pt; padding: 6px 3px; }
-                .bl.bl-d1 .bl-tbl td, .bl.bl-d2 .bl-tbl td { font-size: 9.5pt; }
-                .bl.bl-d1 .bl-tbl td { padding: 11px 4px; }
-                .bl.bl-d2 .bl-tbl td { padding: 7px 4px; }
-                .bl.bl-d1 .bl-tbl tr.bl-gt td.bl-lab, .bl.bl-d2 .bl-tbl tr.bl-gt td.bl-lab { font-size: 8pt; }
-                .bl.bl-d1 .bl-tbl tr.bl-gap td, .bl.bl-d2 .bl-tbl tr.bl-gap td { height: 12px; padding: 0; }
-                .bl.bl-d1 .bl-res, .bl.bl-d2 .bl-res { margin-top: 18px; }
-                .bl.bl-d1 .bl-box td, .bl.bl-d1 .bl-stat, .bl.bl-d2 .bl-box td, .bl.bl-d2 .bl-stat { font-size: 9pt; }
-                .bl.bl-d1 .bl-box td, .bl.bl-d2 .bl-box td { padding: 5px 6px; }
-                .bl.bl-d1 .bl-phrase, .bl.bl-d2 .bl-phrase { font-size: 9pt; height: 60px; min-height: 60px; }
-                .bl.bl-d1 .bl-city, .bl.bl-d2 .bl-city { font-size: 9pt; }
-                .bl.bl-d1 .bl-sign td, .bl.bl-d2 .bl-sign td { font-size: 9.5pt; }
-                .bl.bl-d1 .bl-sign td.bl-sn, .bl.bl-d2 .bl-sign td.bl-sn { padding-top: 50px; font-size: 10pt; }
-                .bl.bl-d3 { font-size: 9pt; }
-                .bl.bl-d3 .bl-school { font-size: 19pt; }
-                .bl.bl-d3 .bl-title { font-size: 12.5pt; }
-                .bl.bl-d3 .bl-name { font-size: 11.5pt; }
-                .bl.bl-d3 .bl-class { font-size: 10pt; margin-bottom: 10px; }
-                .bl.bl-d3 .bl-tbl th { font-size: 7.5pt; padding: 4px 3px; }
-                .bl.bl-d3 .bl-tbl td { font-size: 8pt; padding: 4px 4px; }
-                .bl.bl-d3 .bl-tbl tr.bl-gap td { height: 9px; padding: 0; }
-                .bl.bl-d3 .bl-res { margin-top: 12px; }
-                .bl.bl-d3 .bl-box td, .bl.bl-d3 .bl-stat { font-size: 8pt; }
-                .bl.bl-d3 .bl-phrase { height: 48px; min-height: 48px; }
-                .bl.bl-d3 .bl-sign td.bl-sn { padding-top: 40px; }
-
-                /* Mêmes paliers pour la variante paysage avec souche (police réduite) */
-                .bl.bl-s.bl-d1, .bl.bl-s.bl-d2 { font-size: 7.5pt; }
-                .bl.bl-s.bl-d1 .bl-min, .bl.bl-s.bl-d1 .bl-min-sub, .bl.bl-s.bl-d1 .bl-rep,
-                .bl.bl-s.bl-d2 .bl-min, .bl.bl-s.bl-d2 .bl-min-sub, .bl.bl-s.bl-d2 .bl-rep { font-size: 6pt; }
-                .bl.bl-s.bl-d1 .bl-school, .bl.bl-s.bl-d2 .bl-school { font-size: 13pt; margin: 6px 0 3px 0; }
-                .bl.bl-s.bl-d1 .bl-title, .bl.bl-s.bl-d2 .bl-title { font-size: 9.5pt; margin-top: 6px; }
-                .bl.bl-s.bl-d1 .bl-year, .bl.bl-s.bl-d2 .bl-year { font-size: 7pt; }
-                .bl.bl-s.bl-d1 .bl-name, .bl.bl-s.bl-d2 .bl-name { font-size: 9pt; }
-                .bl.bl-s.bl-d1 .bl-ident, .bl.bl-s.bl-d2 .bl-ident { font-size: 6.5pt; }
-                .bl.bl-s.bl-d1 .bl-class, .bl.bl-s.bl-d2 .bl-class { font-size: 7.5pt; margin-bottom: 8px; }
-                .bl.bl-s.bl-d1 .bl-tbl th, .bl.bl-s.bl-d2 .bl-tbl th { font-size: 6pt; padding: 4px 2px; }
-                .bl.bl-s.bl-d1 .bl-tbl td, .bl.bl-s.bl-d2 .bl-tbl td { font-size: 6.8pt; }
-                .bl.bl-s.bl-d1 .bl-tbl td { padding: 7px 2px; }
-                .bl.bl-s.bl-d2 .bl-tbl td { padding: 4px 2px; }
-                .bl.bl-s.bl-d1 .bl-tbl tr.bl-gap td, .bl.bl-s.bl-d2 .bl-tbl tr.bl-gap td { height: 7px; padding: 0; }
-                .bl.bl-s.bl-d1 .bl-res, .bl.bl-s.bl-d2 .bl-res { margin-top: 10px; }
-                .bl.bl-s.bl-d1 .bl-box td, .bl.bl-s.bl-d1 .bl-stat,
-                .bl.bl-s.bl-d2 .bl-box td, .bl.bl-s.bl-d2 .bl-stat { font-size: 6.8pt; }
-                .bl.bl-s.bl-d1 .bl-phrase, .bl.bl-s.bl-d2 .bl-phrase { font-size: 6.8pt; height: 34px; min-height: 34px; }
-                .bl.bl-s.bl-d1 .bl-city, .bl.bl-s.bl-d2 .bl-city,
-                .bl.bl-s.bl-d1 .bl-sign td, .bl.bl-s.bl-d2 .bl-sign td { font-size: 6.8pt; }
-                .bl.bl-s.bl-d1 .bl-sign td.bl-sn, .bl.bl-s.bl-d2 .bl-sign td.bl-sn { padding-top: 26px; font-size: 7pt; }
-                .bl.bl-s.bl-d3 { font-size: 6.5pt; }
-                .bl.bl-s.bl-d3 .bl-school { font-size: 12pt; }
-                .bl.bl-s.bl-d3 .bl-tbl th { font-size: 5.6pt; padding: 2px 2px; }
-                .bl.bl-s.bl-d3 .bl-tbl td { font-size: 6pt; padding: 2.5px 2px; }
-                .bl.bl-s.bl-d3 .bl-tbl tr.bl-gap td { height: 5px; padding: 0; }
-                .bl.bl-s.bl-d3 .bl-res { margin-top: 6px; }
-                .bl.bl-s.bl-d3 .bl-phrase { height: 28px; min-height: 28px; }
-                .bl.bl-s.bl-d3 .bl-sign td.bl-sn { padding-top: 20px; }
             </style>
         </template>
 
@@ -221,26 +145,21 @@
             <t t-set="tail" t-value="3 if c['multi'] else 4"/>
             <t t-set="ncols" t-value="lead + 2 + tail"/>
             <t t-set="hd" t-value="company.get_silina_header()"/>
-            <!-- Densité : peu de lignes -> police et interlignes agrandis pour remplir la page -->
-            <t t-set="n_rows" t-value="sum(len(g['rows']) + 2 for g in c['groups']) + 2 if c['has_data'] else 0"/>
-            <t t-set="dens" t-value="'bl-d1' if n_rows &lt;= 11 else ('bl-d2' if n_rows &lt;= 15 else ('bl-d3' if n_rows &lt;= 20 else ''))"/>
             <div t-attf-class="bl-wrap #{'bl-ws' if souche else ''}">
                 <div class="bl-mark" t-out="hd['name']"/>
-                <div t-attf-class="bl-body bl #{'bl-s' if souche else ''} #{dens}">
-                  <table class="bl-frame">
-                   <tr><td class="bl-top">
+                <div t-attf-class="bl-body bl #{'bl-s' if souche else ''}">
                     <div t-if="stub_label" class="bl-stub">SOUCHE — à conserver par l'établissement</div>
 
                     <!-- En-tête -->
                     <table class="bl-head">
                         <tr>
-                            <td style="width: 46%;">
+                            <td style="width: 42%;">
                                 <div class="bl-min" t-out="c['ministry1']"/>
                                 <div class="bl-min" t-if="c['ministry_dre']" t-out="c['ministry_dre']"/>
                                 <div class="bl-min" t-if="c['ministry_insp']" t-out="c['ministry_insp']"/>
                                 <div class="bl-min" t-out="c['ministry_school']"/>
                             </td>
-                            <td style="width: 16%; text-align: center;">
+                            <td style="width: 20%; text-align: center;">
                                 <img t-if="hd['logo']" t-att-src="image_data_uri(hd['logo'])"
                                      style="max-height: 18mm; max-width: 100%;"/>
                                 <t t-else="">&#160;</t>
@@ -412,9 +331,6 @@
                         </table>
                     </t>
 
-                   </td></tr>
-                   <tr><td class="bl-fill">&#160;</td></tr>
-                   <tr><td class="bl-bot">
                     <div class="bl-city" t-out="c['city_date']"/>
                     <table class="bl-sign">
                         <tr>
@@ -427,8 +343,6 @@
                         </tr>
                     </table>
                     <div class="bl-min-sub" t-if="hd['footer']" t-out="hd['footer']"/>
-                   </td></tr>
-                  </table>
                 </div>
             </div>
         </template>
