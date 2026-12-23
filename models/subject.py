@@ -45,13 +45,18 @@ class Subject(models.Model):
     )
 
     report_group = fields.Selection([
-        ('A', 'Groupe A'),
-        ('B', 'Groupe B'),
-        ('C', 'Groupe C'),
-    ], string='Groupe du bulletin', default='C', required=True,
-        help="Groupe de matières du bulletin (collège/lycée). Les libellés des groupes "
-             "sont configurables dans les paramètres (A : Matières littéraires, "
-             "B : Matières scientifiques, C : Autres matières).")
+        ('A', 'Groupe A : Matières littéraires'),
+        ('B', 'Groupe B : Matières scientifiques'),
+        ('C', 'Groupe C : Autres matières'),
+    ], string='Groupe du bulletin',
+        help="Répartition de la matière dans le bulletin (collège/lycée). Facultatif : "
+             "sans groupe, la matière est classée dans « Autres matières » (groupe C). "
+             "Les libellés des groupes sont configurables dans les paramètres. "
+             "Non applicable au primaire, au préscolaire et à la crèche (livret).")
+    show_report_group = fields.Boolean(
+        string='Groupe du bulletin applicable', compute='_compute_show_report_group',
+        help="Faux quand la matière n'est enseignée que dans des niveaux à livret "
+             "(crèche, préscolaire, primaire) : le groupe du bulletin n'a alors pas de sens.")
     report_group_label = fields.Char(
         string='Libellé du groupe', compute='_compute_report_group_label')
     livret_group = fields.Char(
@@ -70,6 +75,13 @@ class Subject(models.Model):
     _sql_constraints = [
         ('code_unique', 'unique(code)', 'Le code de la matière doit être unique!'),
     ]
+
+    @api.depends('degree_ids', 'degree_ids.degree')
+    def _compute_show_report_group(self):
+        livret = ('daycare', 'preschool', 'primary')
+        for record in self:
+            degrees = set(record.degree_ids.mapped('degree'))
+            record.show_report_group = not degrees or not degrees <= set(livret)
 
     @api.depends('report_group')
     @api.depends_context('company')

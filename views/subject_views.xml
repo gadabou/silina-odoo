@@ -13,7 +13,8 @@
                     <field name="code"/>
                     <field name="subject_type"/>
                     <field name="coefficient"/>
-                    <field name="report_group"/>
+                    <field name="degree_ids" widget="many2many_tags" optional="show"/>
+                    <field name="report_group" optional="show"/>
                     <field name="livret_group" optional="show"/>
                 </list>
             </field>
@@ -30,6 +31,8 @@
                                 <field name="name"/>
                                 <field name="code"/>
                                 <field name="subject_type"/>
+                                <field name="degree_ids" widget="many2many_tags"
+                                       options="{'no_create': True}"/>
                             </group>
                             <group>
                                 <field name="coefficient"/>
@@ -39,7 +42,9 @@
                         </group>
                         <group string="Bulletin et livret">
                             <group>
-                                <field name="report_group"/>
+                                <field name="show_report_group" invisible="1"/>
+                                <field name="report_group" invisible="not show_report_group"
+                                       placeholder="Facultatif — « Autres matières » par défaut"/>
                             </group>
                             <group>
                                 <field name="livret_group"/>
