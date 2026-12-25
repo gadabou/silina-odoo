@@ -31,6 +31,21 @@
             <field name="dpi">90</field>
         </record>
 
+        <!-- A5 portrait : même taille qu'un exemplaire de la version avec souche -->
+        <record id="paperformat_bulletin_a5_portrait" model="report.paperformat">
+            <field name="name">Bulletin A5 portrait</field>
+            <field name="default" eval="False"/>
+            <field name="format">A5</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">6</field>
+            <field name="margin_bottom">6</field>
+            <field name="margin_left">6</field>
+            <field name="margin_right">6</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">0</field>
+            <field name="dpi">90</field>
+        </record>
+
         <!--
             Rapports sur silina.student : la période / la version annuelle sont des
             paramètres (data) du rapport. Voir wizards/generate_report_card.py
@@ -43,6 +58,15 @@
             <field name="report_name">silina_edu.report_bulletin_document</field>
             <field name="report_file">silina_edu.report_bulletin_document</field>
             <field name="paperformat_id" ref="paperformat_bulletin_a4_portrait"/>
+        </record>
+
+        <record id="action_report_bulletin_a5" model="ir.actions.report">
+            <field name="name">Bulletin de notes A5 (collège/lycée)</field>
+            <field name="model">silina.student</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">silina_edu.report_bulletin_a5_document</field>
+            <field name="report_file">silina_edu.report_bulletin_a5_document</field>
+            <field name="paperformat_id" ref="paperformat_bulletin_a5_portrait"/>
         </record>
 
         <record id="action_report_bulletin_souche" model="ir.actions.report">
@@ -133,6 +157,26 @@
                 .bl.bl-s .bl-sign td { font-size: 5.7pt; }
                 .bl.bl-s .bl-sign td.bl-sn { padding-top: 16px; font-size: 6pt; }
                 .bl-wrap.bl-ws .bl-mark { font-size: 17pt; }
+
+                /* A5 portrait : page entière pour un seul exemplaire -> police un peu plus grande
+                   que celle de la version avec souche (même largeur utile) */
+                .bl.bl-s.bl-a5 { font-size: 7.5pt; }
+                .bl.bl-s.bl-a5 .bl-min, .bl.bl-s.bl-a5 .bl-min-sub, .bl.bl-s.bl-a5 .bl-rep { font-size: 6.3pt; }
+                .bl.bl-s.bl-a5 .bl-school { font-size: 14pt; margin: 6px 0 3px 0; }
+                .bl.bl-s.bl-a5 .bl-title { font-size: 10pt; margin-top: 6px; }
+                .bl.bl-s.bl-a5 .bl-year { font-size: 7.5pt; }
+                .bl.bl-s.bl-a5 .bl-name { font-size: 9.5pt; }
+                .bl.bl-s.bl-a5 .bl-ident { font-size: 6.5pt; }
+                .bl.bl-s.bl-a5 .bl-class { font-size: 8pt; margin-bottom: 8px; }
+                .bl.bl-s.bl-a5 .bl-tbl th { font-size: 6pt; padding: 3px 2px; }
+                .bl.bl-s.bl-a5 .bl-tbl td { font-size: 6.6pt; padding: 3px 2px; }
+                .bl.bl-s.bl-a5 .bl-tbl tr.bl-gap td { height: 6px; padding: 0; }
+                .bl.bl-s.bl-a5 .bl-res { margin-top: 8px; }
+                .bl.bl-s.bl-a5 .bl-box td, .bl.bl-s.bl-a5 .bl-stat { font-size: 6.6pt; }
+                .bl.bl-s.bl-a5 .bl-phrase { font-size: 6.6pt; height: 30px; min-height: 30px; }
+                .bl.bl-s.bl-a5 .bl-city { font-size: 6.6pt; margin-top: 12px; }
+                .bl.bl-s.bl-a5 .bl-sign td { font-size: 6.8pt; }
+                .bl.bl-s.bl-a5 .bl-sign td.bl-sn { padding-top: 26px; font-size: 7pt; }
             </style>
         </template>
 
@@ -145,9 +189,11 @@
             <t t-set="tail" t-value="3 if c['multi'] else 4"/>
             <t t-set="ncols" t-value="lead + 2 + tail"/>
             <t t-set="hd" t-value="company.get_silina_header()"/>
+            <!-- A5 : police agrandie tant que le tableau est court, sinon gabarit compact (souche) -->
+            <t t-set="n_rows" t-value="sum(len(g['rows']) + 2 for g in c['groups']) + 2 if c['has_data'] else 0"/>
             <div t-attf-class="bl-wrap #{'bl-ws' if souche else ''}">
                 <div class="bl-mark" t-out="hd['name']"/>
-                <div t-attf-class="bl-body bl #{'bl-s' if souche else ''}">
+                <div t-attf-class="bl-body bl #{'bl-s' if souche else ''} #{'bl-a5' if (a5 and n_rows &lt;= 16) else ''}">
                     <div t-if="stub_label" class="bl-stub">SOUCHE — à conserver par l'établissement</div>
 
                     <!-- En-tête -->
@@ -355,6 +401,23 @@
                     <t t-call="silina_edu.report_bulletin_styles"/>
                     <div class="page">
                         <t t-set="souche" t-value="False"/>
+                        <t t-set="stub_label" t-value="False"/>
+                        <t t-call="silina_edu.report_bulletin_card"/>
+                    </div>
+                    </div>
+                </t>
+            </t>
+        </template>
+
+        <!-- Bulletin A5 portrait : un exemplaire, gabarit compact (celui de la version avec souche) -->
+        <template id="report_bulletin_a5_document">
+            <t t-call="web.html_container">
+                <t t-foreach="cards" t-as="c">
+                    <div class="article">
+                    <t t-call="silina_edu.report_bulletin_styles"/>
+                    <div class="page">
+                        <t t-set="souche" t-value="True"/>
+                        <t t-set="a5" t-value="True"/>
                         <t t-set="stub_label" t-value="False"/>
                         <t t-call="silina_edu.report_bulletin_card"/>
                     </div>

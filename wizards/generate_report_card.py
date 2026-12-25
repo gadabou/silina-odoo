@@ -59,6 +59,7 @@ REPORT_REFS = {
     'bulletin': 'silina_edu.action_report_bulletin',
     'livret': 'silina_edu.action_report_livret',
     'bulletin_stub': 'silina_edu.action_report_bulletin_souche',
+    'bulletin_a5': 'silina_edu.action_report_bulletin_a5',
 }
 
 DECISION_LABELS = {
@@ -110,7 +111,8 @@ class ReportCardMixin(models.AbstractModel):
     @api.model
     def get_report_card_action(self, student_ids, period_id=False, annual=False,
                                kind=None, include_rank=True, include_statistics=True,
-                               include_comments=True, stub=False, include_annual=True):
+                               include_comments=True, stub=False, include_annual=True,
+                               bulletin_format='a5'):
         """Retourne l'action de rapport adaptée au degré des élèves.
 
         :param kind: 'bulletin' / 'livret' pour restreindre un lot mixte ;
@@ -142,7 +144,12 @@ class ReportCardMixin(models.AbstractModel):
             'include_comments': bool(include_comments),
             'include_annual': bool(include_annual),
         }
-        ref = REPORT_REFS['bulletin_stub'] if (selected == 'bulletin' and stub) else REPORT_REFS[selected]
+        if selected == 'bulletin' and stub:
+            ref = REPORT_REFS['bulletin_stub']
+        elif selected == 'bulletin' and bulletin_format == 'a5':
+            ref = REPORT_REFS['bulletin_a5']
+        else:
+            ref = REPORT_REFS[selected]
         # Les bulletins/livrets ont leur propre en-tête (réglages SILINA) : on évite
         # l'assistant « Configurer l'agencement de votre document » d'Odoo, qui
         # s'ouvre pour l'administrateur tant que la société n'a pas de mise en page.
@@ -790,6 +797,13 @@ class ReportBulletinSouche(models.AbstractModel):
     _description = 'Rapport bulletin collège/lycée avec souche'
 
 
+class ReportBulletinA5(models.AbstractModel):
+    """Bulletin collège/lycée A5 portrait : mêmes données, gabarit compact."""
+    _name = 'report.silina_edu.report_bulletin_a5_document'
+    _inherit = 'report.silina_edu.report_bulletin_document'
+    _description = 'Rapport bulletin collège/lycée A5'
+
+
 class ReportLivret(models.AbstractModel):
     _name = 'report.silina_edu.report_livret_document'
     _inherit = 'silina.report.card.mixin'
@@ -1063,6 +1077,12 @@ class GenerateReportCard(models.TransientModel):
              "sur la période.")
     no_result_count = fields.Integer(
         string='Élèves sans résultat', compute='_compute_counts')
+    bulletin_format = fields.Selection([
+        ('a5', 'A5 (portrait)'),
+        ('a4', 'A4 (portrait)'),
+    ], string='Format du bulletin', default='a5', required=True,
+        help="Format papier du bulletin collège/lycée. Sans effet sur les livrets "
+             "(crèche, préscolaire, primaire) ni avec la souche.")
     bulletin_stub = fields.Boolean(
         string='Avec souche', default=False,
         help="Bulletin paysage avec deux exemplaires côte à côte "
@@ -1200,6 +1220,7 @@ class GenerateReportCard(models.TransientModel):
             include_comments=self.include_comments,
             stub=self.bulletin_stub,
             include_annual=self.include_annual,
+            bulletin_format=self.bulletin_format,
         )
 
     def action_generate_preview(self):

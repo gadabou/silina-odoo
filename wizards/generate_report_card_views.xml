@@ -45,6 +45,7 @@
                                 <field name="include_comments"/>
                                 <field name="include_annual" invisible="report_scope == 'annual'"/>
                                 <field name="skip_empty"/>
+                                <field name="bulletin_format" invisible="bulletin_stub"/>
                                 <field name="bulletin_stub"/>
                             </group>
                             <group>
